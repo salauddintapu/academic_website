@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://salauddintapu.github.io/academic_website/sitemap.xml
