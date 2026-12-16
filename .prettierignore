@@ -8,3 +8,6 @@ _posts/2015-10-20-math.md
 _data/citations.yml
 # Vendored third-party icon set
 assets/academicons-1.9.4/**
+# Hand-written static home page (not formatted with Prettier)
+index.html
+assets/site/**
