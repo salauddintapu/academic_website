@@ -618,7 +618,7 @@
         var grip = b.slot && b.slot.rot ? 0.18 : 0.08;
         if (hover > 0) { fvx += (hx - b.x) * grip * hover; fvy += (hy - b.y) * grip * hover; }
         b.vx = fvx + b.dx; b.vy = fvy + b.dy;
-        b.x += b.vx; b.y += b.vy;
+        b.x += b.vx * introEase; b.y += b.vy * introEase;   // eased in at start-up
         b.trail.push({ x: b.x, y: b.y }); if (b.trail.length > TRAIL) b.trail.shift();
       }
     }
@@ -725,9 +725,18 @@
     // the cancel an old frame would wake up next to the new one on return and
     // run a second loop, doubling the drones' speed.)
     var rafId = 0;
+    // start-up: over the first ~2.5 s the swarm fades in and the drones pick
+    // up speed from a hover, on an ease-in-out curve, so nothing pops or jolts
+    var intro = 0, introEase = 0, INTRO_FRAMES = 150;
+    canvas.style.opacity = "0";
     function frame() {
       rafId = 0;
       if (!running) return;
+      if (intro < 1) {
+        intro = Math.min(1, intro + 1 / INTRO_FRAMES);
+        introEase = intro * intro * (3 - 2 * intro);
+        canvas.style.opacity = String(introEase);
+      }
       t += 0.0035;
       step(); draw();
       rafId = requestAnimationFrame(frame);
@@ -743,6 +752,7 @@
     function placeStill() {
       assignShape(SHAPES[shapeIdx]); phase = "hold"; phaseT = 60;
       boids.forEach(function (b) { b.x = b.slot.x; b.y = b.slot.y; b.ang = 0; b.hover = b.glow = b.cw = 1; b.trail = [{ x: b.x, y: b.y }]; });
+      intro = introEase = 1; canvas.style.opacity = "1";   // no start-up fade without motion
       draw();
     }
     if (reduceMotion) placeStill();
