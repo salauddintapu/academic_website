@@ -89,6 +89,12 @@ h2 .dot { color: var(--pop); }
   :root:not([data-theme="light"]) .theme-btn .fa-moon { display: none; }
 }
 
+/* scroll progress: script.js scales it from 0 to full width */
+.progress {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--pop);
+  transform: scaleX(0); transform-origin: 0 50%; pointer-events: none;
+}
+
 /* ---------- hero ---------- */
 .hero { position: relative; overflow: hidden; padding: 76px 0 44px; }
 .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 300px; gap: 56px; align-items: center; }
@@ -123,6 +129,7 @@ h2 .dot { color: var(--pop); }
   color: var(--ink); font-size: 14.5px; font-weight: 500; box-shadow: var(--shadow);
   transition: transform .15s ease, border-color .15s ease;
 }
+button.btn { font-family: inherit; line-height: inherit; cursor: pointer; }
 .btn:hover { text-decoration: none; transform: translateY(-1px); border-color: var(--faint); }
 .btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
 .btn i { font-size: 16px; width: 16px; text-align: center; }

@@ -40,12 +40,41 @@
   /* ---------- Back-to-top button ---------- */
   var toTop = document.getElementById("toTop");
   toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); });
+  /* ---------- Scroll progress bar (under the menu) ---------- */
+  var progress = document.getElementById("progress");
+  function updateProgress() {
+    var max = root.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progress.style.transform = "scaleX(" + p + ")";
+  }
+  // the page length changes when news or abstracts open, a filter is used or the window resizes
+  window.addEventListener("resize", updateProgress);
+  if ("ResizeObserver" in window) new ResizeObserver(updateProgress).observe(document.body);
+
   function onScroll() {
     updateActive();
     toTop.classList.toggle("show", window.scrollY > 600);
+    updateProgress();
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  /* ---------- Email button ----------
+     The address is not in the page source. It is stored base64-encoded and
+     reversed, and is only put together when someone clicks the button.
+     To change it: base64-encode the new address, reverse the text, paste it here. */
+  var emailBtn = document.getElementById("emailBtn");
+  emailBtn.addEventListener("click", function () {
+    var address = atob("t92YuwWah12ZAVHchRnLulGZkVXYsF2c".split("").reverse().join(""));
+    var link = document.createElement("a");
+    link.className = emailBtn.className;
+    link.href = "mail" + "to:" + address;
+    link.appendChild(emailBtn.querySelector("i"));
+    link.appendChild(document.createTextNode(address));
+    emailBtn.replaceWith(link);
+    link.focus();
+    link.click();
+  });
 
   /* ---------- News: show older ---------- */
   var newsList = document.getElementById("newsList");
