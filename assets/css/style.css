@@ -2,17 +2,17 @@
    Design tokens — change these to rebrand the whole site
    ========================================================= */
 :root {
-  --bg: #f8f7f4;
+  --bg: #f7f9fa;
   --surface: #ffffff;
-  --ink: #14202b;
-  --muted: #586473;
-  --faint: #8b95a3;
-  --line: #e6e2da;
+  --ink: #10212a;
+  --muted: #3d4f59;
+  --faint: #5c6d77;
+  --line: #dce4e7;
   --accent: #0f4c5c;        /* deep teal */
-  --accent-soft: #e3eff1;
+  --accent-soft: #e0eef1;
   --pop: #f2994a;           /* warm coral/orange highlight */
   --pop-ink: #4a2300;
-  --link: #127287;
+  --link: #0b6579;
   --graph: #0f4c5c;
   --shadow: 0 1px 2px rgba(20, 32, 43, .04), 0 8px 24px rgba(20, 32, 43, .07);
   --radius: 14px;
@@ -40,7 +40,6 @@ body {
   margin: 0; background: var(--bg); color: var(--ink);
   font-family: var(--sans); font-size: 16px; line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color .25s ease, color .25s ease;
 }
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -196,7 +195,7 @@ h2 .dot { color: var(--pop); }
   background: none; cursor: pointer; line-height: 1.6;
 }
 .plinks a:hover, .plinks button:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
-.plinks button.copied { border-color: var(--pop); color: var(--pop); }
+.plinks button.copied { border-color: var(--pop); color: var(--ink); }
 .plinks button[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .abstract {
   margin: 12px 0 0; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: var(--muted);
