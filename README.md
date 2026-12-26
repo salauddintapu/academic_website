@@ -7,7 +7,7 @@ A single static page (plain HTML, CSS and JavaScript, no build step).
 ## Files
 
 ```
-index.html                              the page: news, publications, experience, skills
+index.html                              the page: publications, experience, news, skills
 assets/css/style.css                    styles (light and dark theme)
 assets/js/script.js                     theme toggle, menu, drone-swarm animation
 assets/img/prof_pic.jpg                 profile photo
